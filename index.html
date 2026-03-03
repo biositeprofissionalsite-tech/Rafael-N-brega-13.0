@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafael | Private Brokerage - Sudoeste Brasília</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #C5A059;
+            --gold-light: #E8D4A8;
+            --gold-dark: #9A7B3F;
+            --dark: #0a0a0a;
+            --dark-secondary: #111111;
+            --bg-card: #141414;
+            --white: #ffffff;
+            --gray: #888888;
+            --font-title: 'Cinzel', serif;
+            --font-main: 'Montserrat', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--dark); color: var(--white); font-family: var(--font-main); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+        .cursor { position: fixed; width: 20px; height: 20px; border: 1px solid var(--gold); border-radius: 50%; pointer-events: none; z-index: 10000; transition: transform 0.15s ease; transform: translate(-50%, -50%); mix-blend-mode: difference; }
+        .cursor.hover { width: 50px; height: 50px; background: rgba(197, 160, 89, 0.1); border-color: transparent; }
+
+        header {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(ellipse at center top, rgba(197, 160, 89, 0.1) 0%, transparent 50%), linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        .header-badge { display: inline-block; padding: 8px 20px; border: 1px solid var(--gold); color: var(--gold); font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 30px; }
+        header h1 { font-family: var(--font-title); font-size: clamp(2.5rem, 8vw, 5.5rem); letter-spacing: 15px; text-transform: uppercase; }
+        header h1 span { color: var(--gold); display: block; font-size: 0.4em; letter-spacing: 8px; font-weight: 300; }
+
+        .section-header { text-align: center; padding: 100px 20px 40px; }
+        .section-header h2 { font-family: var(--font-title); font-size: 2.5rem; letter-spacing: 4px; text-transform: uppercase; }
+        .divider { width: 60px; height: 1px; background: var(--gold); margin: 25px auto; }
+
+        .portfolio { padding: 0 20px 100px; max-width: 1400px; margin: 0 auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 50px; }
+
+        .card { background: var(--bg-card); border: 1px solid rgba(197, 160, 89, 0.15); overflow: hidden; transition: var(--transition); display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-10px); border-color: var(--gold); box-shadow: 0 10px 40px rgba(197, 160, 89, 0.15); }
+
+        .slider-container { position: relative; width: 100%; height: 400px; overflow: hidden; background: #000; }
+        .slider-container img { position: absolute; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 1s ease-in-out; }
+        .slider-container img.active { opacity: 1; }
+
+        .video-container { position: relative; width: 100%; padding-top: 56.25%; background: #000; border-bottom: 1px solid rgba(197, 160, 89, 0.3); }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+        .slider-nav { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
+        .slider-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); transition: 0.3s; }
+        .slider-dot.active { background: var(--gold); transform: scale(1.3); }
+
+        .card-content { padding: 35px; flex-grow: 1; }
+        .card-tag { color: var(--gold); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; display: block; }
+        .card-title { font-family: var(--font-title); font-size: 1.8rem; margin-bottom: 15px; }
+        .card-description { color: var(--gray); font-size: 0.9rem; margin-bottom: 25px; }
+
+        .card-buttons { display: flex; gap: 15px; margin-top: auto; }
+        .btn { flex: 1; padding: 15px; text-decoration: none; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; text-align: center; }
+        .btn-primary { background: var(--gold); color: var(--dark); }
+        .btn-secondary { border: 1px solid var(--gold); color: var(--gold); }
+        .btn:hover { filter: brightness(1.2); }
+
+        .location-section { background: var(--dark-secondary); padding: 80px 20px; text-align: center; border-top: 1px solid rgba(197,160,89,0.2); }
+        .location-grid { max-width: 1200px; margin: 40px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .location-img { width: 100%; border: 1px solid rgba(197, 160, 89, 0.3); transition: 0.3s; }
+        .location-img:hover { border-color: var(--gold); transform: scale(1.02); }
+
+        footer { text-align: center; padding: 60px; background: #050505; border-top: 1px solid rgba(255,255,255,0.05); }
+        
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .slider-container { height: 300px; } }
+    </style>
+</head>
+<body>
+
+<div class="cursor"></div>
+
+<header>
+    <div class="header-badge">Sudoeste Brasília</div>
+    <h1>Rafael<span>Private Brokerage</span></h1>
+</header>
+
+<section class="section-header">
+    <h2>Lançamentos de Alto Padrão</h2>
+    <div class="divider"></div>
+</section>
+
+<section class="portfolio">
+    <div class="grid">
+
+        <div class="card">
+            <div class="slider-container">
+                <img src="https://i.postimg.cc/67qqGZ3Q/IMG-20260302-WA0017.jpg" class="active">
+                <img src="https://i.postimg.cc/CZ55f81d/IMG-20260302-WA0018.jpg">
+                <img src="https://i.postimg.cc/wtrv5Byv/IMG-20260302-WA0019.jpg">
+                <img src="https://i.postimg.cc/mcnD3rzb/IMG-20260302-WA0020.jpg">
+                <img src="https://i.postimg.cc/QBztgM9j/IMG-20260302-WA0021.jpg">
+                <div class="slider-nav"></div>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">Exclusividade • Quadra 500</span>
+                <h3 class="card-title">Residencial Diamante</h3>
+                <p class="card-description">O ápice do luxo e exclusividade no Sudoeste. Apartamentos vazados com metragens imponentes e acabamento de altíssimo padrão.</p>
+                <div class="card-buttons">
+                    <a href="https://lead-capture-56.preview.emergentagent.com/" class="btn btn-primary">Dossiê</a>
+                    <a href="https://wa.me/5561985309658" class="btn btn-secondary">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/Dolwptz_wCU" allowfullscreen></iframe>
+            </div>
+            <div class="slider-container">
+                <img src="https://i.postimg.cc/6yhpjc49/IMG-20260302-WA0022.jpg" class="active">
+                <img src="https://i.postimg.cc/GHjm7K8W/IMG-20260302-WA0028.jpg">
+                <img src="https://i.postimg.cc/QHqd4mKr/IMG-20260302-WA0029.jpg">
+                <img src="https://i.postimg.cc/2VxScGLS/IMG-20260302-WA0030.jpg">
+                <img src="https://i.postimg.cc/1fK3CBVm/IMG-20260302-WA0031.jpg">
+                <div class="slider-nav"></div>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">4 Suítes • Alto Padrão</span>
+                <h3 class="card-title">Residencial Rubi</h3>
+                <p class="card-description">Arquitetura atemporal no coração do Sudoeste. Plantas inteligentes desenhadas para o máximo conforto.</p>
+                <div class="card-buttons">
+                    <a href="https://lead-capture-56.preview.emergentagent.com/" class="btn btn-primary">Dossiê</a>
+                    <a href="https://wa.me/5561985309658" class="btn btn-secondary">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/y4Jm8l1yZ3Q" allowfullscreen></iframe>
+            </div>
+            <div class="slider-container">
+                <img src="https://i.postimg.cc/VSJsNcGc/IMG-20260302-WA0023.jpg" class="active">
+                <img src="https://i.postimg.cc/SXnQKpT0/IMG-20260302-WA0024.jpg">
+                <img src="https://i.postimg.cc/2q1j5fcR/IMG-20260302-WA0025.jpg">
+                <img src="https://i.postimg.cc/kV2M5d1m/IMG-20260302-WA0026.jpg">
+                <img src="https://i.postimg.cc/R3WC0zsZ/IMG-20260302-WA0032.jpg">
+                <div class="slider-nav"></div>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">4 Suítes • Sofisticação</span>
+                <h3 class="card-title">Residencial Esmeralda</h3>
+                <p class="card-description">Sofisticação em cada detalhe, projetado para quem exige o melhor da capital com vista privilegiada.</p>
+                <div class="card-buttons">
+                    <a href="https://lead-capture-56.preview.emergentagent.com/" class="btn btn-primary">Dossiê</a>
+                    <a href="https://wa.me/5561985309658" class="btn btn-secondary">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/5bN-meqw9Gc" allowfullscreen></iframe>
+            </div>
+            <div class="slider-container">
+                <img src="https://i.postimg.cc/bShqLSzw/IMG-20260302-WA0033.jpg" class="active">
+                <img src="https://i.postimg.cc/dZYJnZqD/IMG-20260302-WA0034.jpg">
+                <img src="https://i.postimg.cc/64XBz495/IMG-20260302-WA0035.jpg">
+                <img src="https://i.postimg.cc/H8gT38pV/IMG-20260302-WA0036.jpg">
+                <img src="https://i.postimg.cc/QK3jSKXC/IMG-20260302-WA0038.jpg">
+                <div class="slider-nav"></div>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">2 e 3 Quartos • Investimento</span>
+                <h3 class="card-title">Residencial Ametista</h3>
+                <p class="card-description">Conforto e modernidade para um estilo de vida dinâmico e exclusivo na região mais valorizada.</p>
+                <div class="card-buttons">
+                    <a href="https://lead-capture-56.preview.emergentagent.com/" class="btn btn-primary">Dossiê</a>
+                    <a href="https://wa.me/5561985309658" class="btn btn-secondary">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="slider-container">
+                <img src="https://i.postimg.cc/3d3KvGSs/IMG-20260302-WA0027.jpg" class="active">
+                <img src="https://i.postimg.cc/gnGYZht9/IMG-20260302-WA0037.jpg">
+                <img src="https://i.postimg.cc/qzpk3KDd/IMG-20260302-WA0039.jpg">
+                <div class="slider-nav"></div>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">3 Suítes • Elegância</span>
+                <h3 class="card-title">Residencial Topázio</h3>
+                <p class="card-description">Equilíbrio perfeito entre localização e alto padrão construtivo Emplavi.</p>
+                <div class="card-buttons">
+                    <a href="https://lead-capture-56.preview.emergentagent.com/" class="btn btn-primary">Dossiê</a>
+                    <a href="https://wa.me/5561985309658" class="btn btn-secondary">WhatsApp</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="location-section">
+    <div class="section-header">
+        <h2>Localização & Plantas</h2>
+        <div class="divider"></div>
+        <p>A Quadra 500 do Sudoeste é o endereço mais desejado de Brasília.</p>
+    </div>
+    <div class="location-grid">
+        <img src="https://i.postimg.cc/H8gT38pV/IMG-20260302-WA0036.jpg" class="location-img">
+        <img src="https://i.postimg.cc/3d3KvGSs/IMG-20260302-WA0027.jpg" class="location-img">
+        <img src="https://i.postimg.cc/gnGYZht9/IMG-20260302-WA0037.jpg" class="location-img">
+        <img src="https://i.postimg.cc/qzpk3KDd/IMG-20260302-WA0039.jpg" class="location-img">
+    </div>
+</section>
+
+<footer>
+    <div class="footer-logo" style="font-family: 'Cinzel'; color: var(--gold); letter-spacing: 5px; font-size: 1.5rem; margin-bottom: 10px;">RAFAEL</div>
+    <p>Private Brokerage Sudoeste • 2026</p>
+</footer>
+
+<script>
+    const cursor = document.querySelector('.cursor');
+    document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+    });
+
+    document.querySelectorAll('.card').forEach(card => {
+        const images = card.querySelectorAll('.slider-container img');
+        const nav = card.querySelector('.slider-nav');
+        if(!nav) return;
+        let current = 0;
+
+        images.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.classList.add('slider-dot');
+            if(i === 0) dot.classList.add('active');
+            nav.appendChild(dot);
+        });
+
+        const dots = card.querySelectorAll('.slider-dot');
+
+        if(images.length > 1) {
+            setInterval(() => {
+                images[current].classList.remove('active');
+                dots[current].classList.remove('active');
+                current = (current + 1) % images.length;
+                images[current].classList.add('active');
+                dots[current].classList.add('active');
+            }, 4000);
+        }
+    });
+</script>
+
+</body>
+</html>
